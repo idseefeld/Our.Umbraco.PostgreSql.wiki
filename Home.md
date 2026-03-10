@@ -1,1 +1,2 @@
-Welcome to the PostgreSqlForUmbraco wiki!
+# Welcome to the PostgreSQL Provider Package for Umbraco CMS Wiki!
+
