@@ -1,0 +1,1 @@
+You may follow me on [mastodon](https://umbracocommunity.social/@dseefeld) or [LinkedIn](https://www.linkedin.com/in/dirk-seefeld-62010b23/). 
