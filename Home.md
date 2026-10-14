@@ -10,11 +10,21 @@ But I build another package that should work for you while Umbraco Forms gets fi
 
 [Our.Umbraco.PostgreSql.Umbraco.Forms-Package](https://github.com/idseefeld/PostgreSqlForUmbraco/wiki/Our.Umbraco.PostgreSql.Umbraco.Forms-Package)
 
-### Can I add support for 3rd party package?
+### What are the main issues with PostgreSQL?
 
-Yes, you can. I describe the how to on page [How you can add your own package to fix other Packages](https://github.com/idseefeld/PostgreSqlForUmbraco/wiki/How-you-can-add-your-own-package-to-fix-other-Packages)
+The main issues are caused by raw SQL statements which are hard coded for SQL Server / SQLite. PostgreSQL e.g. is case sensitive (due to NPocos default implementation) and table, column and alias names needs to be escaped by quotes like "Id", "umbracoNode", etc. Another issue is SQL Server escapes these names by square brackets like [Id], [umbracoNode], etc. what is not needed at all for Umbracos default schema. You need to escape these names e.g. when you like to have spaces like [My special table].
 
-### How package maintainers could support this PostgreSqlProvider?
+There are two options to fix a package which uses its own tables or uses raw sql statements instead of APIs (which is the recommended way).
 
-I have summarised what a package maintain could do to support this PostgreSqlProvider on page 
+#### 1. For package maintainers - the preferred approach 
+
+I have summarised what package maintainers could do to support this `PostgreSqlProvider` on page
+
 [How package maintainers could support this PostgreSqlProvider](https://github.com/idseefeld/PostgreSqlForUmbraco/wiki/How-package-maintainers-could-support-this-PostgreSqlProvider)
+
+
+#### 2. Can I add support for 3rd party package?
+
+Yes, you can add support for 3rd party package. I describe how on page 
+
+[How you can add your own package to fix other Packages](https://github.com/idseefeld/PostgreSqlForUmbraco/wiki/How-you-can-add-your-own-package-to-fix-other-Packages)
