@@ -3,19 +3,28 @@ The main issues are caused by raw SQL statements which are hard coded for SQL Se
 Umbracos persistence layer already provides methods to fix these different requirements. These methods are defined by the `ISqlSyntaxProvider` interface. There are for example the methods `string GetQuotedTableName(string? tableName)`, `string GetQuotedColumnName(string? columnName)` and , `string GetQuotedName(string? name)`.
 Here is one example for how you could use these methods within raw sql statements:
 ```
-var database = ScopeAccessor.AmbientScope!.Database;
-var syntax = database.SqlContext.SqlSyntax;
-var rawSql = $"SELECT {syntax.GetQuotedColumnName("uniqueId")} FROM {syntax.GetQuotedTableName("umbracoNode")}";
-var uids = database.Execute(rawSql);
+IEnumerable<GUID> GetNodesByIds(int[] ids)
+{
+  var database = ScopeAccessor.AmbientScope!.Database;
+  var syntax = database.SqlContext.SqlSyntax;
+  var rawSql = $"SELECT {syntax.GetQuotedColumnName("uniqueId")} FROM {syntax.GetQuotedTableName("umbracoNode")} WHERE id in ({string.Join(',', ids)})"; // hint: id column name needs no escaping because it is all lowercase, but you can escape it too for a consistent pattern.
+  var uids = database.Execute(rawSql);
+  return uids;
+}
 ```
 
 Even better is the typed approach. The raw sql from above could be replaced by following code:
 ```
-var database = ScopeAccessor.AmbientScope!.Database;
-Sql<ISqlContext> sql = database.SqlContext.Sql()
+IEnumerable<GUID> GetNodesByIds(int[] ids)
+{
+  var database = ScopeAccessor.AmbientScope!.Database;
+  Sql<ISqlContext> sql = database.SqlContext.Sql()
     .Select<NodeDto>(x => x.UniqueId)
     .From<NodeDto>();
-var uids = database.Execute(sql);
+    .WhereIn<NodeDto>(x => x.Id, ids)
+  var uids = database.Execute(sql);
+  return uids;
+}
 ```
 
 Take a look into the [Umbraco CMS](https://github.com/umbraco/Umbraco-CMS) repo. 
