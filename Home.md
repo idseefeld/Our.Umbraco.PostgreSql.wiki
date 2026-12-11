@@ -20,11 +20,11 @@ There are two options to fix a package which uses its own tables or uses raw sql
 
 I have summarised what package maintainers could do to support this `PostgreSqlProvider` on page
 
-[How package maintainers could support this PostgreSqlProvider](https://github.com/idseefeld/PostgreSqlForUmbraco/wiki/How-package-maintainers-could-support-this-PostgreSqlProvider)
+[How package maintainers could support this PostgreSqlProvider](https://github.com/idseefeld/Our.Umbraco.PostgreSql/wiki/How-package-maintainers-could-support-this-PostgreSqlProvider)
 
 
 #### 2. Can I add support for 3rd party package?
 
 Yes, you can add support for 3rd party package. I describe how on page 
 
-[How you can add your own package to fix other Packages](https://github.com/idseefeld/PostgreSqlForUmbraco/wiki/How-you-can-add-your-own-package-to-fix-other-Packages)
+[How you can add your own package to fix other Packages](https://github.com/idseefeld/Our.Umbraco.PostgreSql/wiki/How-you-can-add-your-own-package-to-fix-other-Packages)
